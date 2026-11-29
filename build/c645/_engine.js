@@ -170,6 +170,7 @@ function c645Home(nm){
   <p class="res-sub">Four weekends of microeconomics applied to Africa's resources and markets. Each weekend has its lectures and cases as short interactive modules, with flashcards and quizzes.</p></header>
   ${c645Countdown()}
   ${nx?`<a class="res-next" href="#econprep/mod/${nx.id}"><div><span class="eyebrow">${c645ModState(nx)==="started"?"Continue":"Start"} · ${esc(cur.n)}</span><b>${esc(nx.n)}: ${esc(nx.t)}</b><small>${nx.mins||20} min · ${nx.cards.length} cards</small></div><span class="res-next-go" aria-hidden="true">→</span></a>`:""}
+  <p class="res-note">Need a Managerial Economics refresher? <a class="plink" href="#econprep/warmup">Open the warm-up</a></p>
   <h2 class="res-h2">Weekends</h2>
   <div class="wgrid">${PREP_WEEKS.map(w=>{ const st=prepWeekStatus(w), p=c645WeekProgress(w.id); const due=w.sessions.filter(s=>s.due&&s.due>=momDay())[0];
     return `<a class="wcard st-${st}" href="#econprep/week/${w.id}"><span class="wtag">${PREP_WEEK_LABEL[st]}</span><span class="wn">${esc(w.n)} · ${prepWeekDates(w)}</span><b>${esc(w.t)}</b>${p.of?`<span class="wprog"><span class="pmeter" aria-hidden="true"><i style="width:${p.n/p.of*100}%"></i></span>${p.n} of ${p.of} modules done</span>`:`<span class="wprog">Materials added when shared</span>`}${due&&st!=="done"?`<small>Due ${new Date(due.due+"T12:00:00").toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})}: ${esc(due.t.split(/[:(]/)[0].trim())}</small>`:""}</a>`; }).join("")}</div>
