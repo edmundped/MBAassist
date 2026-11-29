@@ -63,11 +63,17 @@
 .cmn{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--pc);color:var(--pc-ink);font:800 11px var(--mono);margin-right:6px;vertical-align:1px}
 /* order */
 .corder{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
-.corder li{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line-strong);border-radius:12px;padding:6px 6px 6px 4px;background:var(--surface)}
+.corder li{position:relative;display:flex;align-items:center;gap:8px;border:1.5px solid var(--line-strong);border-radius:12px;padding:6px 6px 6px 4px;background:var(--surface);cursor:grab;touch-action:none;user-select:none}
 .corder li.ok{border-color:var(--ok);background:var(--ok-bg)}.corder li.no{border-color:var(--no);background:var(--no-bg)}
-.cgrip{width:28px;min-height:40px;display:grid;place-items:center;color:var(--ink-3);cursor:grab;touch-action:none;font-weight:800;letter-spacing:-2px}
+.cgrip{flex:0 0 44px;width:44px;min-height:48px;display:grid;place-items:center;border:0;background:transparent;color:var(--ink-3);cursor:grab;touch-action:none;font-weight:800;font-size:20px;letter-spacing:0}
+.cgrip:focus-visible{outline:2px solid var(--pc);outline-offset:-2px}
+.corder li.cdragging,.corder li.cdragging .cgrip{cursor:grabbing}
+.corder li.cdrop-before:before,.corder li.cdrop-after:after{content:"";position:absolute;left:0;right:0;height:3px;background:var(--pc);border-radius:2px}
+.corder li.cdrop-before:before{top:-6px}.corder li.cdrop-after:after{bottom:-6px}
+.corder-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.cghost:not(.cchip){display:flex;align-items:center;gap:8px;padding:6px 6px 6px 4px;box-sizing:border-box;border:1.5px solid var(--pc);border-radius:12px;background:var(--surface)}
 .ctxt{flex:1;font-size:14.5px;line-height:1.4;color:var(--ink)}
-.carr{display:flex;flex-direction:column;gap:2px}.carr button{width:36px;height:28px;border-radius:8px;border:1px solid var(--line-2);background:var(--raised);color:var(--ink);font-weight:800}
+.carr{display:flex;gap:2px;opacity:0}.corder li:focus-within .carr,.corder li:hover .carr{opacity:1}.carr button{width:44px;height:44px;border-radius:8px;border:1px solid var(--line-2);background:var(--raised);color:var(--ink);font-weight:800}
 .carr button[disabled]{opacity:.3}
 /* flashcards */
 .cflash{display:block;width:100%;perspective:1200px;background:none;border:0;padding:0;margin:4px 0 12px;min-height:58vh;cursor:pointer}

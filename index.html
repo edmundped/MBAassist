@@ -1708,11 +1708,17 @@ body.dark .theme-ic .moon{display:none}
 .cmn{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--pc);color:var(--pc-ink);font:800 11px var(--mono);margin-right:6px;vertical-align:1px}
 /* order */
 .corder{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
-.corder li{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line-strong);border-radius:12px;padding:6px 6px 6px 4px;background:var(--surface)}
+.corder li{position:relative;display:flex;align-items:center;gap:8px;border:1.5px solid var(--line-strong);border-radius:12px;padding:6px 6px 6px 4px;background:var(--surface);cursor:grab;touch-action:none;user-select:none}
 .corder li.ok{border-color:var(--ok);background:var(--ok-bg)}.corder li.no{border-color:var(--no);background:var(--no-bg)}
-.cgrip{width:28px;min-height:40px;display:grid;place-items:center;color:var(--ink-3);cursor:grab;touch-action:none;font-weight:800;letter-spacing:-2px}
+.cgrip{flex:0 0 44px;width:44px;min-height:48px;display:grid;place-items:center;border:0;background:transparent;color:var(--ink-3);cursor:grab;touch-action:none;font-weight:800;font-size:20px;letter-spacing:0}
+.cgrip:focus-visible{outline:2px solid var(--pc);outline-offset:-2px}
+.corder li.cdragging,.corder li.cdragging .cgrip{cursor:grabbing}
+.corder li.cdrop-before:before,.corder li.cdrop-after:after{content:"";position:absolute;left:0;right:0;height:3px;background:var(--pc);border-radius:2px}
+.corder li.cdrop-before:before{top:-6px}.corder li.cdrop-after:after{bottom:-6px}
+.corder-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.cghost:not(.cchip){display:flex;align-items:center;gap:8px;padding:6px 6px 6px 4px;box-sizing:border-box;border:1.5px solid var(--pc);border-radius:12px;background:var(--surface)}
 .ctxt{flex:1;font-size:14.5px;line-height:1.4;color:var(--ink)}
-.carr{display:flex;flex-direction:column;gap:2px}.carr button{width:36px;height:28px;border-radius:8px;border:1px solid var(--line-2);background:var(--raised);color:var(--ink);font-weight:800}
+.carr{display:flex;gap:2px;opacity:0}.corder li:focus-within .carr,.corder li:hover .carr{opacity:1}.carr button{width:44px;height:44px;border-radius:8px;border:1px solid var(--line-2);background:var(--raised);color:var(--ink);font-weight:800}
 .carr button[disabled]{opacity:.3}
 /* flashcards */
 .cflash{display:block;width:100%;perspective:1200px;background:none;border:0;padding:0;margin:4px 0 12px;min-height:58vh;cursor:pointer}
@@ -6735,14 +6741,21 @@ function c645MatchHTML(c,key,st){
   ${checked?`<div class="pverdict ${c.pairs.every((p,i)=>Number(st.pair[i])===i)?"y":"n"}">${c.pairs.every((p,i)=>Number(st.pair[i])===i)?"<b>All matched.</b>":`<b>${c.pairs.filter((p,i)=>Number(st.pair[i])===i).length} of ${c.pairs.length} right.</b> Tap a red item to unpair it and try again.`}</div>`:""}
   <button class="cbtn" data-c645-check="${key}" type="button" ${Object.keys(st.pair).length<c.pairs.length?"disabled":""}>Check</button>`;
 }
-/* order: drag the handle or use the arrows */
+/* Keep the learner's order stable across rerenders, including a correct answer. */
 function c645OrderHTML(c,key,st){
-  const ord=st.list||(st.list=c645Shuffle(c.items.length,c.items.length*11+key.length)); C645.act[key]=st;
-  if(ord.every((v,i)=>v===i)&&!st.checked){ ord.reverse(); }
+  if(!st.list){ st.list=c645Shuffle(c.items.length,c.items.length*11+key.length); if(st.list.every((v,i)=>v===i)) st.list.reverse(); }
+  const ord=st.list; C645.act[key]=st;
   const checked=!!st.checked;
-  return `<p class="pq-q">${pmd(c.prompt||"Put these in order.")}</p><ol class="corder" data-c645-olist="${key}">${ord.map((i,pos)=>`<li class="${checked?(i===pos?"ok":"no"):""}" data-i="${i}"><span class="cgrip" data-c645-grip="${key}" data-pos="${pos}" aria-hidden="true">⋮⋮</span><span class="ctxt">${pmd(c.items[i])}</span><span class="carr"><button data-c645-mv="${key}" data-pos="${pos}" data-d="-1" type="button" aria-label="Move up" ${pos===0?"disabled":""}>↑</button><button data-c645-mv="${key}" data-pos="${pos}" data-d="1" type="button" aria-label="Move down" ${pos===ord.length-1?"disabled":""}>↓</button></span></li>`).join("")}</ol>
+  return `<p class="pq-q">${pmd(c.prompt||"Put these in order.")}</p><ol class="corder" data-c645-olist="${key}">${ord.map((i,pos)=>`<li class="${checked?(i===pos?"ok":"no"):""}" data-i="${i}"><button class="cgrip" data-c645-grip="${key}" data-pos="${pos}" type="button" aria-label="Move item ${pos+1} of ${ord.length}" title="Drag to reorder. Arrow keys move this item; Home and End move to the ends."><span aria-hidden="true">⋮⋮</span></button><span class="ctxt">${pmd(c.items[i])}</span><span class="carr"><button data-c645-mv="${key}" data-pos="${pos}" data-d="-1" type="button" aria-label="Move item ${pos+1} up" ${pos===0?"disabled":""}>↑</button><button data-c645-mv="${key}" data-pos="${pos}" data-d="1" type="button" aria-label="Move item ${pos+1} down" ${pos===ord.length-1?"disabled":""}>↓</button></span></li>`).join("")}</ol><span class="corder-status" role="status" aria-live="polite"></span>
   ${checked?`<div class="pverdict ${ord.every((v,i)=>v===i)?"y":"n"}">${ord.every((v,i)=>v===i)?"<b>Right order.</b> ":`<b>${ord.filter((v,i)=>v===i).length} of ${ord.length} in the right place.</b> Move the red ones and check again. `}${ord.every((v,i)=>v===i)?pmd(c.why||""):""}</div>`:""}
   <button class="cbtn" data-c645-check="${key}" type="button">${checked?"Check again":"Check"}</button>`;
+}
+function c645MoveOrder(key,from,to){
+  const st=C645.act[key]; if(!st||from===to||to<0||to>=st.list.length) return;
+  const [item]=st.list.splice(from,1); st.list.splice(to,0,item); st.checked=false;
+  c645Save(); c645Rerender(true);
+  const ol=[...document.querySelectorAll('[data-c645-olist]')].find(x=>x.dataset.c645Olist===key);
+  if(ol){ ol.children[to].querySelector('.cgrip').focus({preventScroll:true}); ol.nextElementSibling.textContent=`Item moved to position ${to+1} of ${st.list.length}.`; }
 }
 
 /* ---------- flashcards (light Leitner: Again comes back soon, Got it moves a box up) ---------- */
@@ -6872,7 +6885,7 @@ document.addEventListener("click",e=>{
   if(d.c645Ml){ const st=C645.act[d.c645Ml], i=+d.i; if(st.pair[i]!==undefined){ delete st.pair[i]; st.checked=false; st.selL=undefined; } else st.selL=st.selL===i?undefined:i; c645Save(); c645Rerender(true); return; }
   if(d.c645Mr){ const st=C645.act[d.c645Mr], j=+d.j; const left=Object.keys(st.pair).find(k=>Number(st.pair[k])===j);
     if(left!==undefined){ delete st.pair[left]; st.checked=false; } else if(st.selL!==undefined){ st.pair[st.selL]=j; st.selL=undefined; st.checked=false; } c645Save(); c645Rerender(true); return; }
-  if(d.c645Mv){ const st=C645.act[d.c645Mv], p=+d.pos, q=p+(+d.d); if(q<0||q>=st.list.length) return; [st.list[p],st.list[q]]=[st.list[q],st.list[p]]; st.checked=false; c645Save(); c645Rerender(true); return; }
+  if(d.c645Mv){ c645MoveOrder(d.c645Mv,+d.pos,+d.pos+(+d.d)); return; }
   if(d.c645Flip){ CFLASH.flip=!CFLASH.flip; renderPrep(); return; }
   if(d.c645Fl){ const id=CFLASH.ids[CFLASH.pos], s=C645.flash[id]||(C645.flash[id]={box:0,due:0});
     if(d.c645Fl==="got"){ s.box=Math.min(5,(s.box||0)+1); s.due=Date.now()+[0,1,2,4,7,14][s.box]*864e5; CFLASH.got++; if(s.box===3&&typeof momentumAward==="function") momentumAward("mba645","c645:fl:"+id,3,"Flashcard mastered"); }
@@ -6890,10 +6903,12 @@ document.addEventListener("submit",e=>{ const f=e.target.closest("[data-c645-cal
 (function(){
   let drag=null;
   document.addEventListener("pointerdown",e=>{
-    const chip=e.target.closest(".cchip:not([disabled])"), grip=e.target.closest(".cgrip");
-    if(!chip&&!grip) return; if(!e.target.closest("#econprepView")) return;
-    const src=chip||grip.closest("li"); const r=src.getBoundingClientRect();
-    drag={chip,grip,src,x0:e.clientX,y0:e.clientY,dx:e.clientX-r.left,dy:e.clientY-r.top,moved:false,ghost:null,id:e.pointerId};
+    if(!e.isPrimary||e.button!==0) return;
+    const chip=e.target.closest(".cchip:not([disabled])"), row=e.target.closest(".corder li");
+    if(!chip&&!row) return; if(!e.target.closest("#econprepView")) return;
+    if(row&&e.target.closest("button,a,input,select")&&!e.target.closest('.cgrip')) return;
+    const src=chip||row; const r=src.getBoundingClientRect();
+    drag={chip,src,x0:e.clientX,y0:e.clientY,dx:e.clientX-r.left,dy:e.clientY-r.top,moved:false,ghost:null,id:e.pointerId};
   });
   document.addEventListener("pointermove",e=>{
     if(!drag||e.pointerId!==drag.id) return;
@@ -6902,6 +6917,12 @@ document.addEventListener("submit",e=>{ const f=e.target.closest("[data-c645-cal
     e.preventDefault(); drag.ghost.style.transform=`translate(${e.clientX-drag.dx}px,${e.clientY-drag.dy}px)`;
     document.querySelectorAll(".cbin.over,.ctray.over").forEach(x=>x.classList.remove("over"));
     const under=document.elementFromPoint(e.clientX,e.clientY); const bin=under&&under.closest("[data-c645-bin]"); if(drag.chip&&bin) bin.classList.add("over");
+    if(!drag.chip){
+      const ol=drag.src.closest('.corder'); ol.querySelectorAll('.cdrop-before,.cdrop-after').forEach(x=>x.classList.remove('cdrop-before','cdrop-after'));
+      const li=under&&under.closest('.corder li');
+      if(li&&li!==drag.src&&li.parentNode===ol){ const after=e.clientY>li.getBoundingClientRect().top+li.getBoundingClientRect().height/2; li.classList.add(after?'cdrop-after':'cdrop-before'); }
+      const edge=64; if(e.clientY<edge) window.scrollBy(0,-18); else if(e.clientY>window.innerHeight-edge) window.scrollBy(0,18);
+    }
   },{passive:false});
   document.addEventListener("pointerup",e=>{
     if(!drag||e.pointerId!==drag.id) return; const D=drag; drag=null;
@@ -6910,13 +6931,15 @@ document.addEventListener("submit",e=>{ const f=e.target.closest("[data-c645-cal
     const under=document.elementFromPoint(e.clientX,e.clientY);
     if(D.chip){ const bin=under&&under.closest("[data-c645-bin]"); const key=D.chip.dataset.c645Chip, st=C645.act[key];
       if(bin&&st){ const i=+D.chip.dataset.i; if(bin.dataset.bin) st.place[i]=bin.dataset.bin; else delete st.place[i]; st.sel=undefined; st.checked=false; c645Save(); c645Rerender(true); } }
-    else { const li=under&&under.closest(".corder li"); const ol=D.src.closest(".corder"); if(li&&ol&&li.parentNode===ol){ const key=ol.dataset.c645Olist, st=C645.act[key]; const from=[...ol.children].indexOf(D.src), to=[...ol.children].indexOf(li); if(from>-1&&to>-1&&from!==to){ const [x]=st.list.splice(from,1); st.list.splice(to,0,x); st.checked=false; c645Save(); c645Rerender(true); } } }
+    else { const li=under&&under.closest(".corder li"); const ol=D.src.closest(".corder"); ol.querySelectorAll('.cdrop-before,.cdrop-after').forEach(x=>x.classList.remove('cdrop-before','cdrop-after')); if(li&&li!==D.src&&li.parentNode===ol){ const from=[...ol.children].indexOf(D.src), at=[...ol.children].indexOf(li), after=e.clientY>li.getBoundingClientRect().top+li.getBoundingClientRect().height/2; const to=at+(after?1:0)-(from<at?1:0); c645MoveOrder(ol.dataset.c645Olist,from,to); } }
     const sup=ev=>{ ev.stopPropagation(); ev.preventDefault(); }; document.addEventListener("click",sup,{capture:true,once:true}); setTimeout(()=>document.removeEventListener("click",sup,{capture:true}),50);
   });
-  document.addEventListener("pointercancel",()=>{ if(drag&&drag.ghost) drag.ghost.remove(); if(drag) drag.src.classList.remove("cdragging"); drag=null; });
+  document.addEventListener("pointercancel",()=>{ if(drag&&drag.ghost) drag.ghost.remove(); if(drag) drag.src.classList.remove("cdragging"); document.querySelectorAll('.cdrop-before,.cdrop-after,.cbin.over,.ctray.over').forEach(x=>x.classList.remove('cdrop-before','cdrop-after','over')); drag=null; });
 })();
 /* keyboard in the module player: arrows move, Space flips flashcards */
 document.addEventListener("keydown",e=>{
+  const grip=e.target.closest('.cgrip');
+  if(grip&&['ArrowUp','ArrowDown','Home','End'].includes(e.key)){ e.preventDefault(); const key=grip.dataset.c645Grip, from=+grip.dataset.pos, n=C645.act[key].list.length; c645MoveOrder(key,from,e.key==='Home'?0:e.key==='End'?n-1:from+(e.key==='ArrowUp'?-1:1)); return; }
   if(!document.querySelector(".cplayer,.cflash")) return; const t=e.target; if(t&&/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
   if(e.key==="ArrowRight"&&document.querySelector(".cplayer")){ e.preventDefault(); c645Go(1); }
   else if(e.key==="ArrowLeft"&&document.querySelector(".cplayer")){ e.preventDefault(); c645Go(-1); }
