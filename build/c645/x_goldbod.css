@@ -1,0 +1,8 @@
+/* c645_goldbod explorer */
+[data-econx="c645_goldbod"] .gb-val{stroke:var(--ink-2);stroke-width:1.6}
+[data-econx="c645_goldbod"] .gb-smug{stroke:var(--dx-loss,#9A3324);stroke-width:1.8;stroke-dasharray:5 3}
+[data-econx="c645_goldbod"] .gb-smugl{fill:var(--dx-loss,#9A3324);font-weight:700}
+[data-econx="c645_goldbod"] .gb-plab{font-weight:700;fill:var(--ink)}
+[data-econx="c645_goldbod"] .gb-mel{fill:var(--dx-demand,var(--pc));font-size:10.5px}
+[data-econx="c645_goldbod"] .xx-handle.gb-off .xx-pt{fill-opacity:.35}
+[data-econx="c645_goldbod"] .econx-read i{font-style:normal}

@@ -7,14 +7,48 @@ A scalable MBA course learning workspace. The hub holds two courses:
 self-contained `index.html`: no build step, no dependencies, works offline, and
 installs to a phone's home screen.
 
-**MBA645 is organised by weekend.** The course home lists Weekends 1–4; each
-weekend shows its sessions day by day, deadlines (cases, problem sets, the final
-essay), its readings and cases, and the warm-up topics to brush up before each
-session, with a "Practise this weekend's topics" set. The **Warm-up** tab is the
-collection of everything MBA645 assumes from Managerial Economics: 14 topics with
-interactive graphs, practice sets, a readiness check and the glossary. Weekend
-data lives in `PREP_WEEKS` (edit it if the timetable changes; give a new reading
-`week:"w2"` to file it under a weekend).
+**MBA645 is organised by weekend.** The course home lists Weekends 1–4. Each
+weekend shows its sessions day by day, its deadlines (cases, problem sets, the
+final essay), its readings and cases, and its **interactive modules**. Weekend
+data lives in `PREP_WEEKS`: edit it if the timetable changes, and give a new
+reading `week:"w2"` to file it under a weekend.
+
+The **Warm-up** tab is kept apart from the course. It holds everything MBA645
+assumes from Managerial Economics: 14 topics with interactive graphs, practice
+sets, a readiness check, the glossary and its own Resources shelf. Nothing from
+the warm-up appears on the course pages, and the two keep separate progress
+(`mbaassist-econprep-v1` for the warm-up, `mbaassist-mba645-v1` for the course).
+
+## MBA645 course modules (Weekend 1)
+
+Seven modules are built from the lecturers' Weekend 1 slides and cases:
+
+| Module | What it covers | Explorers |
+|---|---|---|
+| Lecture 1 | Market structures, resources and why markets fail | commons, spectrum |
+| Lecture 2 | Natural monopoly regulation, competition policy, HHI screens | natural monopoly pricing, merger screen, cartel leniency |
+| Lecture 3 | Externalities, Pigouvian taxes, adverse selection, moral hazard | tax/subsidy, insurance death spiral, standard vs tax |
+| Case Analysis 1: ECG | Losses, collection and tariffs | loss mark-up |
+| Case Analysis 1: GoldBod | A sole legal buyer of small-scale gold | monopsony vs smuggling |
+| Problem Set 1 practice | Monopoly deadweight loss, HHI, externality deadweight loss | problem drill (new numbers every time) |
+| Case Analysis 2 prep | Lemons, adverse selection, moral hazard | none |
+
+A module is a short deck of cards: ideas, Ghana and Africa examples, worked
+examples, explorers, multiple choice, calculations with worked steps, true or
+false, drag to sort, match and put in order. Each module also has flashcards
+(spaced repetition) and a quiz, and each weekend has a combined set.
+
+Graded work stays graded: case and problem set modules use different numbers
+from the assignments, and reflect cards rephrase the questions without
+answering them.
+
+**Adding a module.** The sources are in `build/c645/`: `_engine.js` and
+`_engine.css` (the player), `w<week><id>.js` (one file per module,
+`C645_MODULES.push({...})`) and `x_*.js` (explorers). The warm-up explorers are
+in `build/econx/`. Running `python3 build/integrate.py` splices them all into
+`index.html` between the marked comments (it checks the script with `node` if
+it is installed). The app still needs no build to run; `index.html` is complete. The schema is in `build/c645/_BRIEF.md`. Then link the module from its
+session in `PREP_WEEKS` (`mod:["w2l1"]`).
 
 The look is "Harmattan Ledger": warm paper tones, Ashesi maroon as the brand
 colour, indigo for MBA645, and system fonts only.
