@@ -80,6 +80,7 @@ C645_MODULES.push({
   },
   {
    "k": "calc",
+   "context": "The bonus aimed to make official selling more attractive. Expressing it as a percentage lets you compare its size with a proposed price deduction. Use the original buying price as the comparison base.",
    "q": "In August 2025 GoldBod added a bonus of GH₵832 per pound, lifting its price from GH₵8,868. By what percentage did the price rise? Give one decimal place.",
    "ans": 9.4,
    "tol": 0.1,
@@ -171,6 +172,7 @@ C645_MODULES.push({
   },
   {
    "k": "calc",
+   "context": "This measures the fall in gold passing through official records, not necessarily the fall in gold actually mined. It illustrates the scale of possible diversion. A before-and-after percentage alone does not establish that the tax caused the whole change.",
    "q": "Exhibit 3: recorded small-scale exports were 75.7 tonnes in 2018 and 3.4 tonnes in 2021, after the 2019 tax. By what percentage did they fall? Give one decimal place (as a positive number).",
    "ans": 95.5,
    "tol": 0.2,
@@ -205,6 +207,7 @@ C645_MODULES.push({
   },
   {
    "k": "calc",
+   "context": "GoldBod's official purchases may capture gold previously sold through informal channels as well as new production. Calculate growth relative to the earlier year's recorded volume. The result describes official exports, not a verified increase in national extraction.",
    "q": "Recorded small-scale exports rose from 63 tonnes in 2024 to about 104 tonnes in 2025. What was the percentage increase? Give a whole number.",
    "ans": 65,
    "tol": 1,
@@ -298,6 +301,7 @@ C645_MODULES.push({
   },
   {
    "k": "calc",
+   "context": "The policy discussion needs the money value of a small change in purchase terms. Hold the export value and volume fixed for this calculation and ignore other costs. The result is a gross scenario, not guaranteed savings if miners change where they sell.",
    "q": "The case says each percentage point of price on the US$12bn exported in 2026 is worth about US$120m. How much would a 3% discount be worth on that amount, in US$ million?",
    "ans": 360,
    "tol": 1,
@@ -377,6 +381,7 @@ C645_MODULES.push({
   },
   {
    "k": "calc",
+   "context": "Lower world prices can reduce export receipts even when the physical gold volume stays unchanged. Compare the fall with the first-quarter price. Report the size of the decline as a positive percentage, rather than a dollar change per ounce.",
    "q": "The average gold price fell from US$4,876 an ounce (Q1 2026) to US$4,268 (Q3 2026). By what percentage did it fall? Give one decimal place (as a positive number).",
    "ans": 12.5,
    "tol": 0.1,

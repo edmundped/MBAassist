@@ -1100,9 +1100,10 @@ body.dark .prep{--pc-ink:#0E1526}
 .pc-steps li b{display:block;color:var(--ink);margin-bottom:2px}
 .pc-plus{position:absolute;top:16px;right:16px;font-family:var(--mono);font-size:13px;font-weight:700;color:var(--pc);animation:pc-pop .5s ease}
 @keyframes pc-pop{0%{opacity:0;transform:translateY(8px) scale(.8)}40%{opacity:1;transform:translateY(-2px) scale(1.1)}100%{opacity:1;transform:none}}
-.pdeck-nav{display:flex;gap:10px;margin-top:16px;align-items:center}
-.pdeck-nav .pnav{width:52px;height:52px;flex:none;border:1px solid var(--line-2);background:var(--surface);border-radius:14px;font-size:20px;color:var(--ink);display:grid;place-items:center}
-.pdeck-nav .pnav:disabled{opacity:.35}
+.pdeck-nav{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;margin-top:16px;align-items:center}
+.pdeck-nav .pnav,.pdeck-nav .pprev{min-width:0;height:52px;flex:1;border:1.5px solid var(--line-strong);background:var(--surface);border-radius:14px;font-size:16px;font-weight:620;color:var(--ink);display:grid;place-items:center}
+.pdeck-nav .pnav:disabled,.pdeck-nav .pprev:disabled{opacity:.45;cursor:default}
+.pdeck-nav .pnav:focus-visible,.pdeck-nav .pprev:focus-visible,.pdeck-nav .pnext:focus-visible{outline:3px solid var(--pc);outline-offset:3px}
 .pdeck-nav .pnav:active{transform:scale(.96)}
 .pdeck-nav .pnext{flex:1;height:52px;border-radius:14px;background:var(--pc);color:var(--pc-ink);font-size:16px;font-weight:620;letter-spacing:-.01em}
 .pdeck-nav .pnext:active{opacity:.9}
@@ -1707,6 +1708,7 @@ body.dark .theme-ic .moon{display:none}
 .cml.ok,.cmr.ok{border-color:var(--ok);background:var(--ok-bg)}.cml.no,.cmr.no{border-color:var(--no);background:var(--no-bg)}
 .cmn{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--pc);color:var(--pc-ink);font:800 11px var(--mono);margin-right:6px;vertical-align:1px}
 /* order */
+.ccalc-context{color:var(--ink-2);font-size:15px;line-height:1.55;margin:0 0 16px}
 .corder{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
 .corder li{position:relative;display:flex;align-items:center;gap:8px;border:1.5px solid var(--line-strong);border-radius:12px;padding:6px 6px 6px 4px;background:var(--surface);cursor:grab;touch-action:none;user-select:none}
 .corder li.ok{border-color:var(--ok);background:var(--ok-bg)}.corder li.no{border-color:var(--no);background:var(--no-bg)}
@@ -6680,7 +6682,7 @@ function c645ModView(id){
   return `<div class="cplayer"><div class="pdeck-top"><a class="pback pexit" href="#econprep/week/${m.week}" aria-label="Close and go back to the weekend">✕</a>${dots}<span class="cpos">${Math.min(pos+1,total)}/${total}</span></div>
   <p class="pdeck-title">${esc(m.n)} · ${esc(m.t)}</p>
   <div class="ccard" id="ccard">${body}</div>
-  ${card?`<p class="kbd-hint">Keys: ← → move · 1–4 answer · Esc close</p><div class="pdeck-nav"><button class="pprev" data-c645-nav="-1" type="button" ${pos===0?"disabled":""} aria-label="Previous card">‹</button><button class="pnext" data-c645-nav="1" type="button">${pos===m.cards.length-1?"Finish":"Next"} ›</button></div>`:""}</div>`;
+  ${card?`<p class="kbd-hint">Keys: ← → move · 1–4 answer · Esc close</p><div class="pdeck-nav"><button class="pprev" data-c645-nav="-1" type="button" ${pos===0?"disabled":""} aria-label="Previous card">‹ Back</button><button class="pnext" data-c645-nav="1" type="button">${pos===m.cards.length-1?"Finish":"Next"} ›</button></div>`:""}</div>`;
 }
 function c645ModEnd(m){
   const ms=c645MS(m.id); const fl=(m.flash||[]).length, qz=(m.quiz||[]).length;
@@ -6707,7 +6709,7 @@ function c645Card(m,c,pos){
     case "mcq": { const ord=st.ord||(st.ord=c645Shuffle(c.a.length,pos*7+3)); C645.act[key]=st;
       return `${K("Quick check")}<p class="pq-q">${pmd(c.q)}</p><div class="pq-a">${ord.map(a=>{ let cl=""; if(st.pick!==undefined){ if(a===c.c) cl="right"; else if(a===st.pick) cl="wrong"; } return `<button class="${cl}" data-c645-mcq="${key}" data-a="${a}" type="button" ${st.pick!==undefined?"disabled":""}>${pmd(c.a[a])}</button>`; }).join("")}</div>${st.pick!==undefined?`<div class="pverdict ${st.pick===c.c?"y":"n"}"><b>${st.pick===c.c?"Correct.":"Not quite."}</b> ${pmd(c.e||"")}</div>`:""}`; }
     case "calc": { const done=st.ans!==undefined, ok=done&&Math.abs(st.ans-c.ans)<=(c.tol||0.001)+1e-9;
-      return `${K("Work it out")}<p class="pq-q">${pmd(c.q)}</p>
+      return `${K("Work it out")}${c.context?`<p class="ccalc-context">${pmd(c.context)}</p>`:""}<p class="pq-q">${pmd(c.q)}</p>
       <form class="ccalc" data-c645-calc="${key}"><label class="sr" for="cc-${key}">Your answer</label>${c.unit&&c.unit!=="%"?`<span class="cunit">${esc(c.unit)}</span>`:""}<input id="cc-${key}" inputmode="decimal" autocomplete="off" value="${done?esc(String(st.raw)):""}" ${done?"disabled":""} placeholder="Your answer">${c.unit==="%"?`<span class="cunit">%</span>`:""}<button class="cbtn" type="submit" ${done?"disabled":""}>Check</button></form>
       ${done?`<div class="pverdict ${ok?"y":"n"}"><b>${ok?"Correct.":"Not quite."}</b> The answer is ${c.unit&&c.unit!=="%"?esc(c.unit)+" ":""}${EX.n(c.ans,c.ans%1?2:0)}${c.unit==="%"?"%":""}. ${pmd(c.e||"")}</div><ol class="csteps all">${(c.steps||[]).map(s=>`<li class="on"><b>${pmd(s[0])}</b><span>${pmd(s[1])}</span></li>`).join("")}</ol>`:`<button class="plink" data-c645-reveal="${key}" type="button">Show me the working</button>`}`; }
     case "truefalse": { st.v=st.v||{}; C645.act[key]=st;
@@ -7039,6 +7041,7 @@ C645_MODULES.push({
   },
   {
    "k": "calc",
+   "context": "ECG needs revenue to cover the direct cost of supplying electricity before other expenses enter the picture. This calculation measures that operating gap, rather than the company's final net loss. Report the shortfall as a positive amount in billions.",
    "q": "From Exhibit 2: in 2025 ECG's revenue was GH₵22.11bn and its cost of sales GH₵34.77bn. What was its gross loss, in GH₵ billion?",
    "ans": 12.66,
    "tol": 0.02,
@@ -7061,6 +7064,7 @@ C645_MODULES.push({
   },
   {
    "k": "calc",
+   "context": "Cost recovery shows how much of the electricity supply bill revenue actually covers. For this calculation, ECG's 2025 revenue is GH₵22.11bn and cost of sales is GH₵34.77bn. Use cost of sales as the base; the result is a coverage percentage, not a profit margin.",
    "q": "What share of its 2025 cost of sales did ECG recover through revenue? Give a percentage to one decimal place.",
    "ans": 63.6,
    "tol": 0.2,
@@ -7118,6 +7122,7 @@ C645_MODULES.push({
   },
   {
    "k": "calc",
+   "context": "The cash waterfall allocates electricity receipts among the parties owed money. An under-declaration reduces what those parties can receive even when customers have paid. Measure the reporting gap against actual collections, rather than against the amount declared.",
    "q": "An independent check found ECG declared GH₵10.4bn of 2024 collections to the cash waterfall but had actually collected GH₵15.5bn. What share of actual collections was not declared? Give a percentage to one decimal place.",
    "ans": 32.9,
    "tol": 0.2,
@@ -7205,6 +7210,7 @@ C645_MODULES.push({
   },
   {
    "k": "calc",
+   "context": "A tariff index tracks the combined effect of several adjustments without needing a starting tariff in cedis. Each change applies to the level reached after the previous one. An index of 100 represents the starting level; report the final index, not just its percentage increase.",
    "q": "Exhibit 3 builds a tariff index (April 2025 = 100) by compounding PURC's announced changes: +14.75%, +2.45%, +1.14%, +9.86%, −4.81%, +3.49% and 0%. What is the index in October 2026, to one decimal place?",
    "ans": 128.7,
    "tol": 0.15,
@@ -7737,6 +7743,7 @@ C645_MODULES.push({
   },
   {
    "k": "calc",
+   "context": "The bonus aimed to make official selling more attractive. Expressing it as a percentage lets you compare its size with a proposed price deduction. Use the original buying price as the comparison base.",
    "q": "In August 2025 GoldBod added a bonus of GH₵832 per pound, lifting its price from GH₵8,868. By what percentage did the price rise? Give one decimal place.",
    "ans": 9.4,
    "tol": 0.1,
@@ -7828,6 +7835,7 @@ C645_MODULES.push({
   },
   {
    "k": "calc",
+   "context": "This measures the fall in gold passing through official records, not necessarily the fall in gold actually mined. It illustrates the scale of possible diversion. A before-and-after percentage alone does not establish that the tax caused the whole change.",
    "q": "Exhibit 3: recorded small-scale exports were 75.7 tonnes in 2018 and 3.4 tonnes in 2021, after the 2019 tax. By what percentage did they fall? Give one decimal place (as a positive number).",
    "ans": 95.5,
    "tol": 0.2,
@@ -7862,6 +7870,7 @@ C645_MODULES.push({
   },
   {
    "k": "calc",
+   "context": "GoldBod's official purchases may capture gold previously sold through informal channels as well as new production. Calculate growth relative to the earlier year's recorded volume. The result describes official exports, not a verified increase in national extraction.",
    "q": "Recorded small-scale exports rose from 63 tonnes in 2024 to about 104 tonnes in 2025. What was the percentage increase? Give a whole number.",
    "ans": 65,
    "tol": 1,
@@ -7955,6 +7964,7 @@ C645_MODULES.push({
   },
   {
    "k": "calc",
+   "context": "The policy discussion needs the money value of a small change in purchase terms. Hold the export value and volume fixed for this calculation and ignore other costs. The result is a gross scenario, not guaranteed savings if miners change where they sell.",
    "q": "The case says each percentage point of price on the US$12bn exported in 2026 is worth about US$120m. How much would a 3% discount be worth on that amount, in US$ million?",
    "ans": 360,
    "tol": 1,
@@ -8034,6 +8044,7 @@ C645_MODULES.push({
   },
   {
    "k": "calc",
+   "context": "Lower world prices can reduce export receipts even when the physical gold volume stays unchanged. Compare the fall with the first-quarter price. Report the size of the decline as a positive percentage, rather than a dollar change per ounce.",
    "q": "The average gold price fell from US$4,876 an ounce (Q1 2026) to US$4,268 (Q3 2026). By what percentage did it fall? Give one decimal place (as a positive number).",
    "ans": 12.5,
    "tol": 0.1,
@@ -8434,6 +8445,7 @@ C645_MODULES.push({
   },
   {
    "k": "calc",
+   "context": "The consumer has a fixed budget and values both goods in the same way. A higher price for x changes how many units she can afford at her best affordable combination. Find her new quantity of x while holding income and the price of y fixed.",
    "q": "Same consumer as the slide: U = x^0.5 y^0.5 and income M = 120. The price of x rises from 2 to 3 (illustrative). How many units of x does she now buy?",
    "ans": 20,
    "tol": 0,
@@ -8496,6 +8508,7 @@ C645_MODULES.push({
   },
   {
    "k": "calc",
+   "context": "The monopolist can restrict output to increase its margin. Deadweight loss measures the value of beneficial trades that disappear compared with competition. It excludes the transfer from buyers to the seller on units that still trade.",
    "q": "Practice (illustrative numbers): demand is P = 80 − Q and marginal cost is constant at 20. What is the deadweight loss if one monopolist serves the market?",
    "ans": 450,
    "tol": 0,
@@ -9143,7 +9156,7 @@ C645_MODULES.push({
       ["Verdict","C needs a 1,200 subsidy from taxpayers. Regulators mostly aim for B: cost-reflective tariffs."]
     ]},
     {k:"explore", x:"c645_natmon"},
-    {k:"calc", q:"Practice (different numbers from the slides): a water utility has total cost 1,000 + 10Q and demand P = 80 − Q. What is the break-even (average cost) price?", ans:30, tol:0.5, unit:"", steps:[
+    {k:"calc", context:"A regulator wants the water utility to cover its costs without a taxpayer subsidy while serving as many customers as possible. If two prices break even, choose the one serving the larger quantity. Q is the quantity supplied and P is the price per unit.", q:"Practice (different numbers from the slides): a water utility has total cost 1,000 + 10Q and demand P = 80 − Q. What is the break-even (average cost) price?", ans:30, tol:0.5, unit:"", steps:[
       ["Set P = AC","80 − Q = 10 + 1,000/Q"],
       ["Multiply by Q","80Q − Q² = 10Q + 1,000, so Q² − 70Q + 1,000 = 0"],
       ["Solve","Q = (70 ± √(4,900 − 4,000)) ÷ 2 = (70 ± 30) ÷ 2, so Q = 50 or Q = 20"],
@@ -9171,7 +9184,7 @@ C645_MODULES.push({
       ["Yardstick competition","Needs good data and truly comparable utilities"],
       ["Performance-based regulation","Targets can be gamed; needs credible measurement"]
     ]},
-    {k:"calc", q:"Practice (different numbers from the slides): a tariff is GH₵ 1.50 per kWh. Inflation is 12% and X = 4%. What is next year's price cap, in GH₵ per kWh?", ans:1.62, tol:0.005, unit:"GH₵", steps:[
+    {k:"calc", context:"An electricity regulator lets tariffs respond to inflation but expects the utility to improve efficiency. X is the productivity allowance, which reduces the permitted percentage increase. Find the highest tariff allowed next year, not the increase alone.", q:"Practice (different numbers from the slides): a tariff is GH₵ 1.50 per kWh. Inflation is 12% and X = 4%. What is next year's price cap, in GH₵ per kWh?", ans:1.62, tol:0.005, unit:"GH₵", steps:[
       ["Rule","Next cap = current tariff × (1 + inflation − X)"],
       ["Plug in","1.50 × (1 + 0.12 − 0.04) = 1.50 × 1.08"],
       ["Answer","GH₵ 1.62 per kWh"],
@@ -9187,7 +9200,7 @@ C645_MODULES.push({
       ["Next step","The banks must rebut this with evidence on entry, efficiencies or a failing firm."]
     ]},
     {k:"explore", x:"c645_hhi645"},
-    {k:"calc", q:"Practice (illustrative): five cement firms have shares of 30, 25, 20, 15 and 10 per cent. The 15% and 10% firms merge. What is the post-merger HHI?", ans:2550, tol:0, unit:"", steps:[
+    {k:"calc", context:"A competition authority is screening a proposed cement merger. The HHI summarises how concentrated market shares are. Treat the merged businesses as one firm; concentration is a screening signal, not proof that prices will rise.", q:"Practice (illustrative): five cement firms have shares of 30, 25, 20, 15 and 10 per cent. The 15% and 10% firms merge. What is the post-merger HHI?", ans:2550, tol:0, unit:"", steps:[
       ["HHI before","30² + 25² + 20² + 15² + 10² = 900 + 625 + 400 + 225 + 100 = 2,250"],
       ["Increase","ΔHHI = 2 × 15 × 10 = 300"],
       ["HHI after","2,250 + 300 = 2,550 (check: 900 + 625 + 400 + 25² = 2,550)"],
@@ -9372,6 +9385,7 @@ C645_MODULES.push({
   },
   {
    "k": "calc",
+   "context": "Each extra unit imposes harm on people outside the transaction. The efficient output accounts for this harm as well as the producer's own marginal cost. Demand gives the value buyers place on the last unit supplied.",
    "q": "Using the slide's numbers (demand 120 − Q, private cost 20 + Q, external cost 20 per unit), what is the efficient output Q*?",
    "ans": 40,
    "tol": 0,
@@ -9394,6 +9408,7 @@ C645_MODULES.push({
   },
   {
    "k": "calc",
+   "context": "Demand is 120 minus Q, private marginal cost is 20 plus Q, and external damage is 20 per unit. The efficient output is 40, while the unregulated market supplies 50. Measure the net welfare loss on the excess units, not the pollution cost on all units.",
    "q": "Same example. With no policy the market makes 50 units. What is the deadweight loss?",
    "ans": 100,
    "tol": 0,
@@ -9421,6 +9436,7 @@ C645_MODULES.push({
   },
   {
    "k": "calc",
+   "context": "The corrective tax changes the producer's incentive and reduces the quantity supplied. The government's receipts depend on the units produced after that adjustment. Keep tax revenue separate from avoided damage and deadweight loss.",
    "q": "A Pigouvian tax of 20 per unit brings output to 40. How much tax revenue does it raise?",
    "ans": 800,
    "tol": 0,
@@ -10141,7 +10157,7 @@ C645_MODULES.push({
        ["6. Check","In Lecture 1's monopoly slide (demand P = 100 − Q, MC = 20): Qm = 40, Pm = 60, DWL = ½ × 40 × 40 = 800."]
      ]},
 
-    {k:"calc", q:"Illustrative mobile data market: demand is P = 12 − 0.1Q (P in GH₵ per GB, Q in million GB a month). One operator controls supply and its marginal cost is GH₵ 2 per GB. What price does the monopolist charge per GB?",
+    {k:"calc", context:"One mobile-data operator can choose its output rather than take a market price. It wants to maximise profit, so the relevant comparison is the revenue and cost of supplying extra data. Find the selling price, not just the quantity.", q:"Illustrative mobile data market: demand is P = 12 − 0.1Q (P in GH₵ per GB, Q in million GB a month). One operator controls supply and its marginal cost is GH₵ 2 per GB. What price does the monopolist charge per GB?",
      ans:7, tol:0.01, unit:"GH₵",
      steps:[
        ["MR","MR = 12 − 0.2Q (same intercept, twice the slope)."],
@@ -10150,7 +10166,7 @@ C645_MODULES.push({
      ],
      e:"Price comes from the demand curve at Qm; MR at Qm is only GH₵ 2."},
 
-    {k:"calc", q:"Same illustrative mobile data market (P = 12 − 0.1Q, MC = GH₵ 2, monopoly price GH₵ 7). What is the deadweight loss each month, in GH₵ million?",
+    {k:"calc", context:"Some customers value additional data above its production cost but cannot buy it at the monopoly price. Measure the gains from these missing trades. This is different from the money consumers transfer to the operator on data they still buy.", q:"Same illustrative mobile data market (P = 12 − 0.1Q, MC = GH₵ 2, monopoly price GH₵ 7). What is the deadweight loss each month, in GH₵ million?",
      ans:125, tol:0.5, unit:"GH₵",
      steps:[
        ["Competitive output","P = MC: 12 − 0.1Q = 2, so Qc = 100 million GB."],
@@ -10160,7 +10176,7 @@ C645_MODULES.push({
      ],
      e:"The base is the lost output; the height is the gap between price and marginal cost."},
 
-    {k:"calc", q:"Illustrative mobile money transfer market: demand P = 200 − 4Q, constant MC = 40. What percentage of the competitive total surplus does the monopoly destroy as deadweight loss?",
+    {k:"calc", context:"A regulator wants to express the welfare cost relative to what this market could achieve under competition. The denominator is competitive total surplus, not monopoly revenue or profit. Report a percentage rather than a money amount.", q:"Illustrative mobile money transfer market: demand P = 200 − 4Q, constant MC = 40. What percentage of the competitive total surplus does the monopoly destroy as deadweight loss?",
      ans:25, tol:0.5, unit:"%",
      steps:[
        ["Competitive","P = MC: 200 − 4Q = 40, so Qc = 40. Total surplus = ½ × 40 × (200 − 40) = 3,200."],
@@ -10181,7 +10197,7 @@ C645_MODULES.push({
        ["6. Bands","The 2023 guidelines only define 'highly concentrated' (above 1,800); older guidelines also used a 1,000 band."]
      ]},
 
-    {k:"calc", q:"Illustrative mobile data market with four operators. Shares: 50%, 25%, 15% and 10%. What is the HHI?",
+    {k:"calc", context:"Counting operators alone can hide the dominance of a large provider. The HHI gives greater weight to larger market shares. Use percentage-point shares to report the index on its usual 0 to 10,000 scale.", q:"Illustrative mobile data market with four operators. Shares: 50%, 25%, 15% and 10%. What is the HHI?",
      ans:3450, tol:0.5, unit:"",
      steps:[
        ["Square each","50² = 2,500; 25² = 625; 15² = 225; 10² = 100."],
@@ -10190,7 +10206,7 @@ C645_MODULES.push({
      ],
      e:"Square the percentages, then add: one dominant operator drives most of the index."},
 
-    {k:"calc", q:"In the same illustrative market (50, 25, 15, 10), the two smallest operators propose to merge. By how many points does the HHI rise?",
+    {k:"calc", context:"The authority wants to isolate the additional concentration caused by this merger, rather than the market's total concentration. Compare the combined firm's contribution with the two firms' separate contributions. Report the change in HHI points.", q:"In the same illustrative market (50, 25, 15, 10), the two smallest operators propose to merge. By how many points does the HHI rise?",
      ans:300, tol:0.5, unit:"",
      steps:[
        ["Shortcut","ΔHHI = 2 × 15 × 10 = 300."],
@@ -10200,7 +10216,7 @@ C645_MODULES.push({
      ],
      e:"ΔHHI = 2ab: you only need the two merging shares."},
 
-    {k:"calc", q:"Illustrative retail banking market with eight banks: 20, 16, 14, 12, 10, 10, 9 and 9 per cent. The banks with 12% and 10% plan to merge. What is the post-merger HHI?",
+    {k:"calc", context:"Two banks plan to operate as a single business. One of the two banks with a 10% share is part of the deal; the other remains independent. Calculate total concentration after combining the merging pair, including all banks left in the market.", q:"Illustrative retail banking market with eight banks: 20, 16, 14, 12, 10, 10, 9 and 9 per cent. The banks with 12% and 10% plan to merge. What is the post-merger HHI?",
      ans:1598, tol:0.5, unit:"",
      steps:[
        ["Pre-merger","400 + 256 + 196 + 144 + 100 + 100 + 81 + 81 = 1,358."],
@@ -10219,7 +10235,7 @@ C645_MODULES.push({
       {s:"ΔHHI from a merger equals the square of the combined share.", v:false, why:"(a + b)² is the merged firm's own term. The change is (a + b)² − a² − b² = 2ab."}
     ]},
 
-    {k:"calc", q:"An illustrative insurance market report gives shares as decimals: 0.40, 0.30, 0.20 and 0.10. What is the HHI on the usual 0 to 10,000 scale?",
+    {k:"calc", context:"Market reports may present the same shares as fractions or percentages. An index using decimal shares must be converted before comparing it with HHI thresholds stated on the 0 to 10,000 scale. Keep the reporting scale consistent.", q:"An illustrative insurance market report gives shares as decimals: 0.40, 0.30, 0.20 and 0.10. What is the HHI on the usual 0 to 10,000 scale?",
      ans:3000, tol:0.5, unit:"",
      steps:[
        ["Convert","40%, 30%, 20%, 10%."],
@@ -10241,7 +10257,7 @@ C645_MODULES.push({
        ["6. Lecture 3 check","Demand 120 − Q, PMC 20 + Q, MEC 20: Qm = 50, Q* = 40."]
      ]},
 
-    {k:"calc", q:"Illustrative cassava processing plant that discharges waste into a river. Private cost is GH₵ 400 per tonne. Per tonne, it causes lost fish catch of GH₵ 30, extra water treatment of GH₵ 45 and health costs of GH₵ 25. What is the social cost per tonne?",
+    {k:"calc", context:"The processor pays its own production bills, but downstream households and fishers also bear costs. Social cost includes these external harms as well as the firm's private cost. All figures refer to the same tonne, so the result is also a cost per tonne.", q:"Illustrative cassava processing plant that discharges waste into a river. Private cost is GH₵ 400 per tonne. Per tonne, it causes lost fish catch of GH₵ 30, extra water treatment of GH₵ 45 and health costs of GH₵ 25. What is the social cost per tonne?",
      ans:500, tol:0.5, unit:"GH₵",
      steps:[
        ["External cost","30 + 45 + 25 = GH₵ 100 per tonne."],
@@ -10250,7 +10266,7 @@ C645_MODULES.push({
      ],
      e:"Social cost = private cost + external cost per unit."},
 
-    {k:"calc", q:"Illustrative cement plant. Demand P = 150 − Q; private marginal cost PMC = 30 + Q; dust causes an external cost of GH₵ 24 per tonne (P in GH₵ per tonne, Q in tonnes a day). What is the efficient output Q*?",
+    {k:"calc", context:"A planner must account for dust damage that the plant does not pay for. Demand shows the value of another tonne; private marginal cost leaves out that damage. Find daily output when the value of the last tonne matches its full social cost.", q:"Illustrative cement plant. Demand P = 150 − Q; private marginal cost PMC = 30 + Q; dust causes an external cost of GH₵ 24 per tonne (P in GH₵ per tonne, Q in tonnes a day). What is the efficient output Q*?",
      ans:48, tol:0.01, unit:"",
      steps:[
        ["Market output","150 − Q = 30 + Q, so Qm = 60 and P = 90."],
@@ -10270,7 +10286,7 @@ C645_MODULES.push({
        ["6. Lecture 3 check","DWL = ½ × 10 × 20 = 100; tax 20; buyers pay 80, sellers keep 60, revenue 800."]
      ]},
 
-    {k:"calc", q:"Illustrative cement plant again: demand 150 − Q, PMC 30 + Q, external cost GH₵ 24 per tonne (Qm = 60, Q* = 48). What is the deadweight loss per day?",
+    {k:"calc", context:"Without a corrective policy, the plant produces beyond the efficient quantity. On those excess tonnes, social cost exceeds buyers' willingness to pay. Measure that net welfare loss, rather than the damage associated with all production.", q:"Illustrative cement plant again: demand 150 − Q, PMC 30 + Q, external cost GH₵ 24 per tonne (Qm = 60, Q* = 48). What is the deadweight loss per day?",
      ans:144, tol:0.5, unit:"GH₵",
      steps:[
        ["Base","Qm − Q* = 60 − 48 = 12 tonnes."],
@@ -10279,7 +10295,7 @@ C645_MODULES.push({
      ],
      e:"With a constant MEC the triangle's height equals the external cost per unit."},
 
-    {k:"calc", q:"The government sets the Pigouvian tax on the illustrative cement plant (demand 150 − Q, PMC 30 + Q, MEC 24). How much tax revenue does it collect per day?",
+    {k:"calc", context:"The tax makes the plant account for the damage from an extra tonne. Output changes once the tax applies, so the government's daily receipts depend on the quantity produced under the policy. Tax revenue is a transfer, not the same thing as a welfare gain.", q:"The government sets the Pigouvian tax on the illustrative cement plant (demand 150 − Q, PMC 30 + Q, MEC 24). How much tax revenue does it collect per day?",
      ans:1152, tol:0.5, unit:"GH₵",
      steps:[
        ["Tax","t = MEC = GH₵ 24 per tonne."],
@@ -10289,7 +10305,7 @@ C645_MODULES.push({
      ],
      e:"Multiply the tax by the NEW output Q*, not the old output Qm."},
 
-    {k:"calc", q:"Exam style. An illustrative gold processor: demand P = 140 − Q; PMC = 20 + Q; mercury damage rises with output, MEC = 0.5Q. What Pigouvian tax per unit gets output to the efficient level?",
+    {k:"calc", context:"Mercury damage from each additional unit rises as the processor expands. Unlike a constant-damage example, the corrective tax must reflect marginal external damage at the efficient output. Find the charge per unit, not the total daily tax receipts.", q:"Exam style. An illustrative gold processor: demand P = 140 − Q; PMC = 20 + Q; mercury damage rises with output, MEC = 0.5Q. What Pigouvian tax per unit gets output to the efficient level?",
      ans:24, tol:0.01, unit:"GH₵",
      steps:[
        ["Market","140 − Q = 20 + Q, so Qm = 60 and P = 80."],
@@ -10396,7 +10412,7 @@ C645_MODULES.push({
      ],
      why:"Each round of withdrawal lowers average quality, which lowers the price, which pushes out the next best sellers. Akerlof called this a modified Gresham's law: bad drives out good."},
 
-    {k:"calc", q:"In the Lecture 3 used car example (good cars: seller 100,000, buyer 120,000; lemons: buyer 50,000), what is the smallest share of good cars, in per cent, at which good cars are still offered for sale?",
+    {k:"calc", context:"Buyers cannot identify each car's quality, so they offer a price based on the expected quality of the whole pool. Good-car owners stay only if that pooled offer meets their reservation value. Find the minimum quality mix that keeps them in the market.", q:"In the Lecture 3 used car example (good cars: seller 100,000, buyer 120,000; lemons: buyer 50,000), what is the smallest share of good cars, in per cent, at which good cars are still offered for sale?",
      ans:71.4, tol:0.5, unit:"%",
      steps:[
        ["Condition","Buyers' average offer must reach the good seller's value: q × 120,000 + (1 − q) × 50,000 ≥ 100,000."],
@@ -10408,7 +10424,7 @@ C645_MODULES.push({
     {k:"idea", h:"Akerlof's own examples",
      p:"Akerlof applied the lemons idea well beyond cars.\n\n**Insurance:** as the premium rises, the people still buying are those most sure they will claim. He used this to explain why people over 65 in the US struggled to buy health cover.\n\n**Credit in developing countries:** local moneylenders charged far more than city banks. They could lend safely because they knew their borrowers; outside lenders risked being 'bilked'.\n\n**Counter-measures:** guarantees, brand names, chains and licensing all make quality more credible."},
 
-    {k:"calc", q:"Illustrative voluntary health scheme: 600 low-risk members cost GH₵ 100 a year each and 400 high-risk members cost GH₵ 600. Everyone pays the same break-even premium. What is it?",
+    {k:"calc", context:"The insurer charges one annual premium across both risk groups. Assume the amounts given are expected claims and ignore administration costs and profit. The premium needs to cover claims for the whole membership, not just one risk group.", q:"Illustrative voluntary health scheme: 600 low-risk members cost GH₵ 100 a year each and 400 high-risk members cost GH₵ 600. Everyone pays the same break-even premium. What is it?",
      ans:300, tol:0.5, unit:"GH₵",
      steps:[
        ["Total claims","600 × 100 + 400 × 600 = 60,000 + 240,000 = GH₵ 300,000."],
@@ -13907,7 +13923,7 @@ function prepCardsView(id){
   const body=prepCardBody(t,card,deck);
   PCARD.plus=null; PCARD.spark=false;
   const last=PCARD.pos>=deck.length-2;
-  const nav=card.type==="finish"?"":`<p class="kbd-hint">Keys: ← → move · 1–4 answer · Esc close</p><div class="pdeck-nav"><button class="pnav" data-pcard="prev" aria-label="Previous card" type="button" ${PCARD.pos===0?"disabled":""}>‹</button><button class="pnext" data-pcard="next" type="button">${PCARD.pos===0?"Start ›":last?"Finish ›":"Next ›"}</button></div>`;
+  const nav=card.type==="finish"?"":`<p class="kbd-hint">Keys: ← → move · 1–4 answer · Esc close</p><div class="pdeck-nav"><button class="pnav" data-pcard="prev" aria-label="Previous card" type="button" ${PCARD.pos===0?"disabled":""}>‹ Back</button><button class="pnext" data-pcard="next" type="button">${PCARD.pos===0?"Start ›":last?"Finish ›":"Next ›"}</button></div>`;
   return `<div class="pdeck"><div class="pdeck-top"><a class="pback pexit" href="#econprep/warmup" aria-label="Close and go to the warm-up">✕</a><div class="pdots" aria-hidden="true">${dots}</div><button class="pviewtog" data-prep-view="page" type="button" aria-label="Show this topic as one page">One page</button></div><p class="pdeck-title">${esc(t.title)} <span>· card ${PCARD.pos+1} of ${deck.length}</span></p><div class="pdcardwrap">${body}</div>${nav}</div>`;
 }
 function prepCardAct(k,d){

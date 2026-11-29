@@ -24,7 +24,7 @@ C645_MODULES.push({
       ["Verdict","C needs a 1,200 subsidy from taxpayers. Regulators mostly aim for B: cost-reflective tariffs."]
     ]},
     {k:"explore", x:"c645_natmon"},
-    {k:"calc", q:"Practice (different numbers from the slides): a water utility has total cost 1,000 + 10Q and demand P = 80 − Q. What is the break-even (average cost) price?", ans:30, tol:0.5, unit:"", steps:[
+    {k:"calc", context:"A regulator wants the water utility to cover its costs without a taxpayer subsidy while serving as many customers as possible. If two prices break even, choose the one serving the larger quantity. Q is the quantity supplied and P is the price per unit.", q:"Practice (different numbers from the slides): a water utility has total cost 1,000 + 10Q and demand P = 80 − Q. What is the break-even (average cost) price?", ans:30, tol:0.5, unit:"", steps:[
       ["Set P = AC","80 − Q = 10 + 1,000/Q"],
       ["Multiply by Q","80Q − Q² = 10Q + 1,000, so Q² − 70Q + 1,000 = 0"],
       ["Solve","Q = (70 ± √(4,900 − 4,000)) ÷ 2 = (70 ± 30) ÷ 2, so Q = 50 or Q = 20"],
@@ -52,7 +52,7 @@ C645_MODULES.push({
       ["Yardstick competition","Needs good data and truly comparable utilities"],
       ["Performance-based regulation","Targets can be gamed; needs credible measurement"]
     ]},
-    {k:"calc", q:"Practice (different numbers from the slides): a tariff is GH₵ 1.50 per kWh. Inflation is 12% and X = 4%. What is next year's price cap, in GH₵ per kWh?", ans:1.62, tol:0.005, unit:"GH₵", steps:[
+    {k:"calc", context:"An electricity regulator lets tariffs respond to inflation but expects the utility to improve efficiency. X is the productivity allowance, which reduces the permitted percentage increase. Find the highest tariff allowed next year, not the increase alone.", q:"Practice (different numbers from the slides): a tariff is GH₵ 1.50 per kWh. Inflation is 12% and X = 4%. What is next year's price cap, in GH₵ per kWh?", ans:1.62, tol:0.005, unit:"GH₵", steps:[
       ["Rule","Next cap = current tariff × (1 + inflation − X)"],
       ["Plug in","1.50 × (1 + 0.12 − 0.04) = 1.50 × 1.08"],
       ["Answer","GH₵ 1.62 per kWh"],
@@ -68,7 +68,7 @@ C645_MODULES.push({
       ["Next step","The banks must rebut this with evidence on entry, efficiencies or a failing firm."]
     ]},
     {k:"explore", x:"c645_hhi645"},
-    {k:"calc", q:"Practice (illustrative): five cement firms have shares of 30, 25, 20, 15 and 10 per cent. The 15% and 10% firms merge. What is the post-merger HHI?", ans:2550, tol:0, unit:"", steps:[
+    {k:"calc", context:"A competition authority is screening a proposed cement merger. The HHI summarises how concentrated market shares are. Treat the merged businesses as one firm; concentration is a screening signal, not proof that prices will rise.", q:"Practice (illustrative): five cement firms have shares of 30, 25, 20, 15 and 10 per cent. The 15% and 10% firms merge. What is the post-merger HHI?", ans:2550, tol:0, unit:"", steps:[
       ["HHI before","30² + 25² + 20² + 15² + 10² = 900 + 625 + 400 + 225 + 100 = 2,250"],
       ["Increase","ΔHHI = 2 × 15 × 10 = 300"],
       ["HHI after","2,250 + 300 = 2,550 (check: 900 + 625 + 400 + 25² = 2,550)"],

@@ -26,7 +26,7 @@ C645_MODULES.push({
        ["6. Check","In Lecture 1's monopoly slide (demand P = 100 − Q, MC = 20): Qm = 40, Pm = 60, DWL = ½ × 40 × 40 = 800."]
      ]},
 
-    {k:"calc", q:"Illustrative mobile data market: demand is P = 12 − 0.1Q (P in GH₵ per GB, Q in million GB a month). One operator controls supply and its marginal cost is GH₵ 2 per GB. What price does the monopolist charge per GB?",
+    {k:"calc", context:"One mobile-data operator can choose its output rather than take a market price. It wants to maximise profit, so the relevant comparison is the revenue and cost of supplying extra data. Find the selling price, not just the quantity.", q:"Illustrative mobile data market: demand is P = 12 − 0.1Q (P in GH₵ per GB, Q in million GB a month). One operator controls supply and its marginal cost is GH₵ 2 per GB. What price does the monopolist charge per GB?",
      ans:7, tol:0.01, unit:"GH₵",
      steps:[
        ["MR","MR = 12 − 0.2Q (same intercept, twice the slope)."],
@@ -35,7 +35,7 @@ C645_MODULES.push({
      ],
      e:"Price comes from the demand curve at Qm; MR at Qm is only GH₵ 2."},
 
-    {k:"calc", q:"Same illustrative mobile data market (P = 12 − 0.1Q, MC = GH₵ 2, monopoly price GH₵ 7). What is the deadweight loss each month, in GH₵ million?",
+    {k:"calc", context:"Some customers value additional data above its production cost but cannot buy it at the monopoly price. Measure the gains from these missing trades. This is different from the money consumers transfer to the operator on data they still buy.", q:"Same illustrative mobile data market (P = 12 − 0.1Q, MC = GH₵ 2, monopoly price GH₵ 7). What is the deadweight loss each month, in GH₵ million?",
      ans:125, tol:0.5, unit:"GH₵",
      steps:[
        ["Competitive output","P = MC: 12 − 0.1Q = 2, so Qc = 100 million GB."],
@@ -45,7 +45,7 @@ C645_MODULES.push({
      ],
      e:"The base is the lost output; the height is the gap between price and marginal cost."},
 
-    {k:"calc", q:"Illustrative mobile money transfer market: demand P = 200 − 4Q, constant MC = 40. What percentage of the competitive total surplus does the monopoly destroy as deadweight loss?",
+    {k:"calc", context:"A regulator wants to express the welfare cost relative to what this market could achieve under competition. The denominator is competitive total surplus, not monopoly revenue or profit. Report a percentage rather than a money amount.", q:"Illustrative mobile money transfer market: demand P = 200 − 4Q, constant MC = 40. What percentage of the competitive total surplus does the monopoly destroy as deadweight loss?",
      ans:25, tol:0.5, unit:"%",
      steps:[
        ["Competitive","P = MC: 200 − 4Q = 40, so Qc = 40. Total surplus = ½ × 40 × (200 − 40) = 3,200."],
@@ -66,7 +66,7 @@ C645_MODULES.push({
        ["6. Bands","The 2023 guidelines only define 'highly concentrated' (above 1,800); older guidelines also used a 1,000 band."]
      ]},
 
-    {k:"calc", q:"Illustrative mobile data market with four operators. Shares: 50%, 25%, 15% and 10%. What is the HHI?",
+    {k:"calc", context:"Counting operators alone can hide the dominance of a large provider. The HHI gives greater weight to larger market shares. Use percentage-point shares to report the index on its usual 0 to 10,000 scale.", q:"Illustrative mobile data market with four operators. Shares: 50%, 25%, 15% and 10%. What is the HHI?",
      ans:3450, tol:0.5, unit:"",
      steps:[
        ["Square each","50² = 2,500; 25² = 625; 15² = 225; 10² = 100."],
@@ -75,7 +75,7 @@ C645_MODULES.push({
      ],
      e:"Square the percentages, then add: one dominant operator drives most of the index."},
 
-    {k:"calc", q:"In the same illustrative market (50, 25, 15, 10), the two smallest operators propose to merge. By how many points does the HHI rise?",
+    {k:"calc", context:"The authority wants to isolate the additional concentration caused by this merger, rather than the market's total concentration. Compare the combined firm's contribution with the two firms' separate contributions. Report the change in HHI points.", q:"In the same illustrative market (50, 25, 15, 10), the two smallest operators propose to merge. By how many points does the HHI rise?",
      ans:300, tol:0.5, unit:"",
      steps:[
        ["Shortcut","ΔHHI = 2 × 15 × 10 = 300."],
@@ -85,7 +85,7 @@ C645_MODULES.push({
      ],
      e:"ΔHHI = 2ab: you only need the two merging shares."},
 
-    {k:"calc", q:"Illustrative retail banking market with eight banks: 20, 16, 14, 12, 10, 10, 9 and 9 per cent. The banks with 12% and 10% plan to merge. What is the post-merger HHI?",
+    {k:"calc", context:"Two banks plan to operate as a single business. One of the two banks with a 10% share is part of the deal; the other remains independent. Calculate total concentration after combining the merging pair, including all banks left in the market.", q:"Illustrative retail banking market with eight banks: 20, 16, 14, 12, 10, 10, 9 and 9 per cent. The banks with 12% and 10% plan to merge. What is the post-merger HHI?",
      ans:1598, tol:0.5, unit:"",
      steps:[
        ["Pre-merger","400 + 256 + 196 + 144 + 100 + 100 + 81 + 81 = 1,358."],
@@ -104,7 +104,7 @@ C645_MODULES.push({
       {s:"ΔHHI from a merger equals the square of the combined share.", v:false, why:"(a + b)² is the merged firm's own term. The change is (a + b)² − a² − b² = 2ab."}
     ]},
 
-    {k:"calc", q:"An illustrative insurance market report gives shares as decimals: 0.40, 0.30, 0.20 and 0.10. What is the HHI on the usual 0 to 10,000 scale?",
+    {k:"calc", context:"Market reports may present the same shares as fractions or percentages. An index using decimal shares must be converted before comparing it with HHI thresholds stated on the 0 to 10,000 scale. Keep the reporting scale consistent.", q:"An illustrative insurance market report gives shares as decimals: 0.40, 0.30, 0.20 and 0.10. What is the HHI on the usual 0 to 10,000 scale?",
      ans:3000, tol:0.5, unit:"",
      steps:[
        ["Convert","40%, 30%, 20%, 10%."],
@@ -126,7 +126,7 @@ C645_MODULES.push({
        ["6. Lecture 3 check","Demand 120 − Q, PMC 20 + Q, MEC 20: Qm = 50, Q* = 40."]
      ]},
 
-    {k:"calc", q:"Illustrative cassava processing plant that discharges waste into a river. Private cost is GH₵ 400 per tonne. Per tonne, it causes lost fish catch of GH₵ 30, extra water treatment of GH₵ 45 and health costs of GH₵ 25. What is the social cost per tonne?",
+    {k:"calc", context:"The processor pays its own production bills, but downstream households and fishers also bear costs. Social cost includes these external harms as well as the firm's private cost. All figures refer to the same tonne, so the result is also a cost per tonne.", q:"Illustrative cassava processing plant that discharges waste into a river. Private cost is GH₵ 400 per tonne. Per tonne, it causes lost fish catch of GH₵ 30, extra water treatment of GH₵ 45 and health costs of GH₵ 25. What is the social cost per tonne?",
      ans:500, tol:0.5, unit:"GH₵",
      steps:[
        ["External cost","30 + 45 + 25 = GH₵ 100 per tonne."],
@@ -135,7 +135,7 @@ C645_MODULES.push({
      ],
      e:"Social cost = private cost + external cost per unit."},
 
-    {k:"calc", q:"Illustrative cement plant. Demand P = 150 − Q; private marginal cost PMC = 30 + Q; dust causes an external cost of GH₵ 24 per tonne (P in GH₵ per tonne, Q in tonnes a day). What is the efficient output Q*?",
+    {k:"calc", context:"A planner must account for dust damage that the plant does not pay for. Demand shows the value of another tonne; private marginal cost leaves out that damage. Find daily output when the value of the last tonne matches its full social cost.", q:"Illustrative cement plant. Demand P = 150 − Q; private marginal cost PMC = 30 + Q; dust causes an external cost of GH₵ 24 per tonne (P in GH₵ per tonne, Q in tonnes a day). What is the efficient output Q*?",
      ans:48, tol:0.01, unit:"",
      steps:[
        ["Market output","150 − Q = 30 + Q, so Qm = 60 and P = 90."],
@@ -155,7 +155,7 @@ C645_MODULES.push({
        ["6. Lecture 3 check","DWL = ½ × 10 × 20 = 100; tax 20; buyers pay 80, sellers keep 60, revenue 800."]
      ]},
 
-    {k:"calc", q:"Illustrative cement plant again: demand 150 − Q, PMC 30 + Q, external cost GH₵ 24 per tonne (Qm = 60, Q* = 48). What is the deadweight loss per day?",
+    {k:"calc", context:"Without a corrective policy, the plant produces beyond the efficient quantity. On those excess tonnes, social cost exceeds buyers' willingness to pay. Measure that net welfare loss, rather than the damage associated with all production.", q:"Illustrative cement plant again: demand 150 − Q, PMC 30 + Q, external cost GH₵ 24 per tonne (Qm = 60, Q* = 48). What is the deadweight loss per day?",
      ans:144, tol:0.5, unit:"GH₵",
      steps:[
        ["Base","Qm − Q* = 60 − 48 = 12 tonnes."],
@@ -164,7 +164,7 @@ C645_MODULES.push({
      ],
      e:"With a constant MEC the triangle's height equals the external cost per unit."},
 
-    {k:"calc", q:"The government sets the Pigouvian tax on the illustrative cement plant (demand 150 − Q, PMC 30 + Q, MEC 24). How much tax revenue does it collect per day?",
+    {k:"calc", context:"The tax makes the plant account for the damage from an extra tonne. Output changes once the tax applies, so the government's daily receipts depend on the quantity produced under the policy. Tax revenue is a transfer, not the same thing as a welfare gain.", q:"The government sets the Pigouvian tax on the illustrative cement plant (demand 150 − Q, PMC 30 + Q, MEC 24). How much tax revenue does it collect per day?",
      ans:1152, tol:0.5, unit:"GH₵",
      steps:[
        ["Tax","t = MEC = GH₵ 24 per tonne."],
@@ -174,7 +174,7 @@ C645_MODULES.push({
      ],
      e:"Multiply the tax by the NEW output Q*, not the old output Qm."},
 
-    {k:"calc", q:"Exam style. An illustrative gold processor: demand P = 140 − Q; PMC = 20 + Q; mercury damage rises with output, MEC = 0.5Q. What Pigouvian tax per unit gets output to the efficient level?",
+    {k:"calc", context:"Mercury damage from each additional unit rises as the processor expands. Unlike a constant-damage example, the corrective tax must reflect marginal external damage at the efficient output. Find the charge per unit, not the total daily tax receipts.", q:"Exam style. An illustrative gold processor: demand P = 140 − Q; PMC = 20 + Q; mercury damage rises with output, MEC = 0.5Q. What Pigouvian tax per unit gets output to the efficient level?",
      ans:24, tol:0.01, unit:"GH₵",
      steps:[
        ["Market","140 − Q = 20 + Q, so Qm = 60 and P = 80."],

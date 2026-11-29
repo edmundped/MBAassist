@@ -39,7 +39,7 @@ C645_MODULES.push({
      ],
      why:"Each round of withdrawal lowers average quality, which lowers the price, which pushes out the next best sellers. Akerlof called this a modified Gresham's law: bad drives out good."},
 
-    {k:"calc", q:"In the Lecture 3 used car example (good cars: seller 100,000, buyer 120,000; lemons: buyer 50,000), what is the smallest share of good cars, in per cent, at which good cars are still offered for sale?",
+    {k:"calc", context:"Buyers cannot identify each car's quality, so they offer a price based on the expected quality of the whole pool. Good-car owners stay only if that pooled offer meets their reservation value. Find the minimum quality mix that keeps them in the market.", q:"In the Lecture 3 used car example (good cars: seller 100,000, buyer 120,000; lemons: buyer 50,000), what is the smallest share of good cars, in per cent, at which good cars are still offered for sale?",
      ans:71.4, tol:0.5, unit:"%",
      steps:[
        ["Condition","Buyers' average offer must reach the good seller's value: q × 120,000 + (1 − q) × 50,000 ≥ 100,000."],
@@ -51,7 +51,7 @@ C645_MODULES.push({
     {k:"idea", h:"Akerlof's own examples",
      p:"Akerlof applied the lemons idea well beyond cars.\n\n**Insurance:** as the premium rises, the people still buying are those most sure they will claim. He used this to explain why people over 65 in the US struggled to buy health cover.\n\n**Credit in developing countries:** local moneylenders charged far more than city banks. They could lend safely because they knew their borrowers; outside lenders risked being 'bilked'.\n\n**Counter-measures:** guarantees, brand names, chains and licensing all make quality more credible."},
 
-    {k:"calc", q:"Illustrative voluntary health scheme: 600 low-risk members cost GH₵ 100 a year each and 400 high-risk members cost GH₵ 600. Everyone pays the same break-even premium. What is it?",
+    {k:"calc", context:"The insurer charges one annual premium across both risk groups. Assume the amounts given are expected claims and ignore administration costs and profit. The premium needs to cover claims for the whole membership, not just one risk group.", q:"Illustrative voluntary health scheme: 600 low-risk members cost GH₵ 100 a year each and 400 high-risk members cost GH₵ 600. Everyone pays the same break-even premium. What is it?",
      ans:300, tol:0.5, unit:"GH₵",
      steps:[
        ["Total claims","600 × 100 + 400 × 600 = 60,000 + 240,000 = GH₵ 300,000."],

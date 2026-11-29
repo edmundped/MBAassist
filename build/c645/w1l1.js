@@ -45,6 +45,7 @@ C645_MODULES.push({
   },
   {
    "k": "calc",
+   "context": "The consumer has a fixed budget and values both goods in the same way. A higher price for x changes how many units she can afford at her best affordable combination. Find her new quantity of x while holding income and the price of y fixed.",
    "q": "Same consumer as the slide: U = x^0.5 y^0.5 and income M = 120. The price of x rises from 2 to 3 (illustrative). How many units of x does she now buy?",
    "ans": 20,
    "tol": 0,
@@ -107,6 +108,7 @@ C645_MODULES.push({
   },
   {
    "k": "calc",
+   "context": "The monopolist can restrict output to increase its margin. Deadweight loss measures the value of beneficial trades that disappear compared with competition. It excludes the transfer from buyers to the seller on units that still trade.",
    "q": "Practice (illustrative numbers): demand is P = 80 − Q and marginal cost is constant at 20. What is the deadweight loss if one monopolist serves the market?",
    "ans": 450,
    "tol": 0,

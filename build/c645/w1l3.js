@@ -111,6 +111,7 @@ C645_MODULES.push({
   },
   {
    "k": "calc",
+   "context": "Each extra unit imposes harm on people outside the transaction. The efficient output accounts for this harm as well as the producer's own marginal cost. Demand gives the value buyers place on the last unit supplied.",
    "q": "Using the slide's numbers (demand 120 − Q, private cost 20 + Q, external cost 20 per unit), what is the efficient output Q*?",
    "ans": 40,
    "tol": 0,
@@ -133,6 +134,7 @@ C645_MODULES.push({
   },
   {
    "k": "calc",
+   "context": "Demand is 120 minus Q, private marginal cost is 20 plus Q, and external damage is 20 per unit. The efficient output is 40, while the unregulated market supplies 50. Measure the net welfare loss on the excess units, not the pollution cost on all units.",
    "q": "Same example. With no policy the market makes 50 units. What is the deadweight loss?",
    "ans": 100,
    "tol": 0,
@@ -160,6 +162,7 @@ C645_MODULES.push({
   },
   {
    "k": "calc",
+   "context": "The corrective tax changes the producer's incentive and reduces the quantity supplied. The government's receipts depend on the units produced after that adjustment. Keep tax revenue separate from avoided damage and deadweight loss.",
    "q": "A Pigouvian tax of 20 per unit brings output to 40. How much tax revenue does it raise?",
    "ans": 800,
    "tol": 0,

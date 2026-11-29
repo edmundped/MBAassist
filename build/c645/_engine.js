@@ -41,7 +41,7 @@ function c645ModView(id){
   return `<div class="cplayer"><div class="pdeck-top"><a class="pback pexit" href="#econprep/week/${m.week}" aria-label="Close and go back to the weekend">✕</a>${dots}<span class="cpos">${Math.min(pos+1,total)}/${total}</span></div>
   <p class="pdeck-title">${esc(m.n)} · ${esc(m.t)}</p>
   <div class="ccard" id="ccard">${body}</div>
-  ${card?`<p class="kbd-hint">Keys: ← → move · 1–4 answer · Esc close</p><div class="pdeck-nav"><button class="pprev" data-c645-nav="-1" type="button" ${pos===0?"disabled":""} aria-label="Previous card">‹</button><button class="pnext" data-c645-nav="1" type="button">${pos===m.cards.length-1?"Finish":"Next"} ›</button></div>`:""}</div>`;
+  ${card?`<p class="kbd-hint">Keys: ← → move · 1–4 answer · Esc close</p><div class="pdeck-nav"><button class="pprev" data-c645-nav="-1" type="button" ${pos===0?"disabled":""} aria-label="Previous card">‹ Back</button><button class="pnext" data-c645-nav="1" type="button">${pos===m.cards.length-1?"Finish":"Next"} ›</button></div>`:""}</div>`;
 }
 function c645ModEnd(m){
   const ms=c645MS(m.id); const fl=(m.flash||[]).length, qz=(m.quiz||[]).length;
@@ -68,7 +68,7 @@ function c645Card(m,c,pos){
     case "mcq": { const ord=st.ord||(st.ord=c645Shuffle(c.a.length,pos*7+3)); C645.act[key]=st;
       return `${K("Quick check")}<p class="pq-q">${pmd(c.q)}</p><div class="pq-a">${ord.map(a=>{ let cl=""; if(st.pick!==undefined){ if(a===c.c) cl="right"; else if(a===st.pick) cl="wrong"; } return `<button class="${cl}" data-c645-mcq="${key}" data-a="${a}" type="button" ${st.pick!==undefined?"disabled":""}>${pmd(c.a[a])}</button>`; }).join("")}</div>${st.pick!==undefined?`<div class="pverdict ${st.pick===c.c?"y":"n"}"><b>${st.pick===c.c?"Correct.":"Not quite."}</b> ${pmd(c.e||"")}</div>`:""}`; }
     case "calc": { const done=st.ans!==undefined, ok=done&&Math.abs(st.ans-c.ans)<=(c.tol||0.001)+1e-9;
-      return `${K("Work it out")}<p class="pq-q">${pmd(c.q)}</p>
+      return `${K("Work it out")}${c.context?`<p class="ccalc-context">${pmd(c.context)}</p>`:""}<p class="pq-q">${pmd(c.q)}</p>
       <form class="ccalc" data-c645-calc="${key}"><label class="sr" for="cc-${key}">Your answer</label>${c.unit&&c.unit!=="%"?`<span class="cunit">${esc(c.unit)}</span>`:""}<input id="cc-${key}" inputmode="decimal" autocomplete="off" value="${done?esc(String(st.raw)):""}" ${done?"disabled":""} placeholder="Your answer">${c.unit==="%"?`<span class="cunit">%</span>`:""}<button class="cbtn" type="submit" ${done?"disabled":""}>Check</button></form>
       ${done?`<div class="pverdict ${ok?"y":"n"}"><b>${ok?"Correct.":"Not quite."}</b> The answer is ${c.unit&&c.unit!=="%"?esc(c.unit)+" ":""}${EX.n(c.ans,c.ans%1?2:0)}${c.unit==="%"?"%":""}. ${pmd(c.e||"")}</div><ol class="csteps all">${(c.steps||[]).map(s=>`<li class="on"><b>${pmd(s[0])}</b><span>${pmd(s[1])}</span></li>`).join("")}</ol>`:`<button class="plink" data-c645-reveal="${key}" type="button">Show me the working</button>`}`; }
     case "truefalse": { st.v=st.v||{}; C645.act[key]=st;

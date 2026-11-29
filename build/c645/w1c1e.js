@@ -88,6 +88,7 @@ C645_MODULES.push({
   },
   {
    "k": "calc",
+   "context": "ECG needs revenue to cover the direct cost of supplying electricity before other expenses enter the picture. This calculation measures that operating gap, rather than the company's final net loss. Report the shortfall as a positive amount in billions.",
    "q": "From Exhibit 2: in 2025 ECG's revenue was GH₵22.11bn and its cost of sales GH₵34.77bn. What was its gross loss, in GH₵ billion?",
    "ans": 12.66,
    "tol": 0.02,
@@ -110,6 +111,7 @@ C645_MODULES.push({
   },
   {
    "k": "calc",
+   "context": "Cost recovery shows how much of the electricity supply bill revenue actually covers. For this calculation, ECG's 2025 revenue is GH₵22.11bn and cost of sales is GH₵34.77bn. Use cost of sales as the base; the result is a coverage percentage, not a profit margin.",
    "q": "What share of its 2025 cost of sales did ECG recover through revenue? Give a percentage to one decimal place.",
    "ans": 63.6,
    "tol": 0.2,
@@ -167,6 +169,7 @@ C645_MODULES.push({
   },
   {
    "k": "calc",
+   "context": "The cash waterfall allocates electricity receipts among the parties owed money. An under-declaration reduces what those parties can receive even when customers have paid. Measure the reporting gap against actual collections, rather than against the amount declared.",
    "q": "An independent check found ECG declared GH₵10.4bn of 2024 collections to the cash waterfall but had actually collected GH₵15.5bn. What share of actual collections was not declared? Give a percentage to one decimal place.",
    "ans": 32.9,
    "tol": 0.2,
@@ -254,6 +257,7 @@ C645_MODULES.push({
   },
   {
    "k": "calc",
+   "context": "A tariff index tracks the combined effect of several adjustments without needing a starting tariff in cedis. Each change applies to the level reached after the previous one. An index of 100 represents the starting level; report the final index, not just its percentage increase.",
    "q": "Exhibit 3 builds a tariff index (April 2025 = 100) by compounding PURC's announced changes: +14.75%, +2.45%, +1.14%, +9.86%, −4.81%, +3.49% and 0%. What is the index in October 2026, to one decimal place?",
    "ans": 128.7,
    "tol": 0.15,
